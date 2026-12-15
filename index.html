@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="description" content="Small-batch, homemade bakes from The Baking Story. Choose your favourite, customise it, and order on WhatsApp.">
+  <title>The Baking Story | Homemade with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f1e7;
+      --cream: #fffdf8;
+      --ink: #38261f;
+      --muted: #82736a;
+      --line: #e7ddd0;
+      --berry: #91483f;
+      --berry-dark: #71362f;
+      --sage: #66745c;
+      --butter: #e9c77d;
+      --shadow: 0 18px 50px rgba(57, 37, 27, .12);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .top-note { background: var(--sage); color: #fffaf0; text-align: center; padding: 9px 16px; font-size: 11px; letter-spacing: .08em; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(247, 241, 231, .94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(74, 48, 34, .1); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 220px; }
+    .brand img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; }
+    .brand-name { display: grid; gap: 2px; }
+    .brand-name strong { font: 600 18px/1 var(--serif); }
+    .brand-name span { color: var(--muted); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #5e4d44; font-size: 12px; }
+    .nav-links a:hover { color: var(--berry); }
+    .cart-trigger { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid var(--ink); background: transparent; cursor: pointer; font-size: 12px; }
+    .cart-trigger:hover { color: white; background: var(--ink); }
+    .cart-count { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--berry); color: white; font-size: 10px; }
+
+    .hero { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 54px; min-height: 550px; padding: 50px 0 56px; }
+    .hero-copy { padding: 20px 0 22px 4%; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--sage); font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 1px; background: currentColor; content: ""; }
+    h1 { max-width: 560px; margin: 0; font: 500 clamp(54px, 6vw, 82px)/.99 var(--serif); letter-spacing: 0; }
+    h1 em { color: var(--berry); font-weight: 500; }
+    .hero-copy p { max-width: 390px; margin: 22px 0 27px; color: #6f5e54; font-size: 14px; line-height: 1.8; }
+    .primary-link { min-height: 48px; display: inline-flex; align-items: center; gap: 18px; padding: 0 19px; background: var(--berry); color: white; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; }
+    .primary-link:hover { transform: translateY(-2px); background: var(--berry-dark); }
+    .primary-link span { font-size: 19px; line-height: 0; }
+    .hero-aside { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: var(--muted); font-size: 10px; }
+    .hero-aside::before { content: "✳"; color: var(--berry); font-size: 15px; }
+    .hero-photo { position: relative; min-height: 430px; }
+    .hero-photo img { width: 100%; height: 430px; display: block; object-fit: cover; border-radius: 48% 48% 3px 3px; }
+    .photo-stamp { position: absolute; right: -17px; bottom: 23px; display: grid; place-content: center; width: 116px; height: 116px; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: var(--butter); color: var(--ink); text-align: center; transform: rotate(9deg); }
+    .photo-stamp span { font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+    .photo-stamp strong { margin: 3px 0; font: 600 19px var(--serif); }
+
+    .ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f1e9dc; }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; color: #756459; font: 500 12px var(--serif); white-space: nowrap; }
+    .ticker-inner span::after { margin-left: 24px; color: var(--berry); content: "✳"; }
+
+    .menu-section { padding: 88px 0 100px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 31px; }
+    .section-heading h2, .story-copy h2 { margin: 8px 0 0; font: 500 43px/1.1 var(--serif); }
+    .section-heading p { max-width: 320px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .sample-note { margin: -12px 0 24px; color: var(--berry-dark); font-size: 11px; }
+    .filters { display: flex; gap: 8px; margin-bottom: 27px; overflow-x: auto; }
+    .filter-button { flex: 0 0 auto; padding: 10px 15px; border: 1px solid var(--line); background: transparent; color: #68594f; cursor: pointer; font-size: 11px; }
+    .filter-button[aria-pressed="true"], .filter-button:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; }
+    .product-card { min-width: 0; background: var(--cream); border: 1px solid #eee6da; animation: rise .5s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .product-image { position: relative; overflow: hidden; aspect-ratio: 1.27; background: #e8dfd1; }
+    .product-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s; }
+    .product-card:hover .product-image img { transform: scale(1.04); }
+    .product-tag { position: absolute; top: 12px; left: 12px; padding: 7px 9px; background: var(--paper); color: var(--ink); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .product-body { padding: 17px 17px 16px; }
+    .product-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .product-title-row h3 { margin: 0; font: 600 20px/1.2 var(--serif); }
+    .product-price { flex: 0 0 auto; color: var(--berry); font-size: 12px; font-weight: 700; }
+    .product-description { min-height: 36px; margin: 8px 0 15px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .field-label { display: block; margin-bottom: 6px; color: #77685e; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .product-select, .custom-weight { width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: #fffefa; color: var(--ink); font-size: 11px; }
+    .custom-weight { margin-top: 7px; }
+    .custom-weight-note { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
+    .custom-weight-note[hidden] { display: none; }
+    .flour-options { display: flex; gap: 7px; margin: 12px 0 0; }
+    .flour-option { flex: 1; position: relative; }
+    .flour-option input { position: absolute; opacity: 0; }
+    .flour-option span { min-height: 33px; display: grid; place-items: center; border: 1px solid var(--line); color: #75665c; cursor: pointer; font-size: 10px; }
+    .flour-option input:checked + span { border-color: var(--sage); background: #edf0e9; color: #43503b; }
+    .product-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .stepper { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--line); }
+    .stepper button { width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; font-size: 17px; }
+    .stepper button:hover { background: #f4ede3; }
+    .stepper output { min-width: 24px; text-align: center; font-size: 11px; }
+    .add-button { min-height: 37px; flex: 1; border: 0; background: var(--sage); color: white; cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+    .add-button:hover { background: #4d5945; }
+
+    .story-band { padding: 70px 0; background: #e9e3d6; }
+    .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 64px; }
+    .story-image { height: 310px; overflow: hidden; }
+    .story-image img { width: 100%; height: 100%; object-fit: cover; }
+    .story-copy p { max-width: 480px; color: #6c5e54; font-size: 13px; line-height: 1.9; }
+    .story-copy .eyebrow { margin-bottom: 12px; }
+    .story-signoff { margin-top: 22px; color: var(--berry); font: italic 19px var(--serif); }
+    .site-footer { padding: 30px 0; background: var(--ink); color: #f5ebdc; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 10px; }
+    .footer-row p { margin: 0; color: #cabbac; }
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer-links a { display: inline-flex; align-items: center; gap: 7px; }
+    .footer-social-icon { font-size: 15px; font-style: normal; }
+
+    .scrim { position: fixed; z-index: 39; inset: 0; background: rgba(32, 22, 17, .45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .cart-drawer { position: fixed; z-index: 40; top: 0; right: 0; width: min(470px, 100%); height: 100dvh; display: flex; flex-direction: column; background: var(--cream); box-shadow: var(--shadow); transform: translateX(102%); transition: transform .3s ease; }
+    .cart-open .scrim { opacity: 1; pointer-events: auto; }
+    .cart-open .cart-drawer { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 23px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font: 500 27px var(--serif); }
+    .icon-button { width: 38px; height: 38px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 22px; }
+    .cart-content { flex: 1; overflow-y: auto; padding: 18px 23px 26px; }
+    .empty-cart { display: grid; place-items: center; min-height: 160px; color: var(--muted); text-align: center; font: 17px var(--serif); }
+    .cart-line { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .cart-line h3 { margin: 0 0 5px; font: 600 16px var(--serif); }
+    .cart-line p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .cart-line-price { font-size: 12px; font-weight: 700; }
+    .cart-line-controls { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .cart-line-controls button { width: 25px; height: 25px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .cart-line-controls span { min-width: 16px; text-align: center; font-size: 11px; }
+    .remove-button { margin-left: 5px; border: 0 !important; color: var(--berry); font-size: 10px; text-decoration: underline; }
+    .order-form { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .order-form h3 { margin: 0 0 5px; font: 600 20px var(--serif); }
+    .form-intro { margin: 0 0 16px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { display: block; margin-bottom: 6px; color: #6c5e54; font-size: 10px; font-weight: 600; }
+    .form-field input, .form-field textarea, .form-field select { width: 100%; min-height: 41px; padding: 10px; border: 1px solid var(--line); border-radius: 0; background: #fffefa; color: var(--ink); font-size: 11px; }
+    .form-field textarea { min-height: 67px; resize: vertical; }
+    .drawer-bottom { padding: 17px 23px 21px; border-top: 1px solid var(--line); background: var(--cream); }
+    .subtotal-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 13px; font-weight: 700; }
+    .delivery-note { margin: 0 0 13px; color: var(--muted); font-size: 10px; }
+    .checkout-button { width: 100%; min-height: 48px; border: 0; background: #287451; color: white; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .checkout-button:hover { background: #1d5e40; }
+    .checkout-button:disabled { background: #aaa39b; cursor: not-allowed; }
+    .wa-hint { margin: 9px 0 0; color: var(--muted); text-align: center; font-size: 9px; line-height: 1.5; }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 22px; padding: 12px 17px; background: var(--ink); color: white; font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: .2s; }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 850px) {
+      .hero { gap: 28px; min-height: 485px; }
+      .hero-photo, .hero-photo img { min-height: 360px; height: 360px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-grid { gap: 34px; }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 440px); }
+      .top-note { font-size: 9px; }
+      .nav { min-height: 66px; gap: 8px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-name strong { font-size: 15px; }
+      .brand-name span { font-size: 7px; }
+      .nav-links { display: none; }
+      .cart-trigger { min-height: 38px; padding: 0 10px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 30px 0 24px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 400px; font-size: 52px; }
+      .hero-copy p { margin: 12px 0 14px; font-size: 12px; }
+      .hero-aside { display: none; }
+      .hero-photo { height: 210px; min-height: 210px; margin: 0 8px; }
+      .hero-photo img { height: 210px; min-height: 210px; border-radius: 46% 46% 3px 3px; }
+      .photo-stamp { right: -12px; bottom: 13px; width: 91px; height: 91px; }
+      .photo-stamp strong { font-size: 16px; }
+      .ticker-inner { justify-content: flex-start; overflow: hidden; font-size: 10px; }
+      .ticker-inner span:nth-child(n+4) { display: none; }
+      .menu-section { padding: 34px 0 68px; }
+      .section-heading { display: block; margin-bottom: 21px; }
+      .section-heading h2, .story-copy h2 { font-size: 36px; }
+      .section-heading p { margin-top: 11px; font-size: 11px; }
+      .sample-note { line-height: 1.55; }
+      .filters { margin-right: -16px; padding-bottom: 3px; }
+      .filter-button { padding: 9px 12px; font-size: 10px; }
+      .product-grid { grid-template-columns: 1fr; gap: 17px; }
+      .product-card { display: grid; grid-template-columns: 39% 1fr; }
+      .product-image { min-height: 100%; aspect-ratio: auto; }
+      .product-tag { top: 8px; left: 7px; padding: 6px; font-size: 7px; }
+      .product-body { padding: 13px 12px; }
+      .product-title-row { align-items: start; }
+      .product-title-row h3 { font-size: 17px; }
+      .product-price { font-size: 10px; }
+      .product-description { min-height: 0; margin: 6px 0 11px; font-size: 10px; }
+      .product-actions { gap: 7px; margin-top: 10px; }
+      .stepper button { width: 29px; }
+      .story-band { padding: 48px 0; }
+      .story-grid { grid-template-columns: 1fr; gap: 25px; }
+      .story-image { height: 220px; }
+      .story-copy p { font-size: 12px; }
+      .footer-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .drawer-head { padding: 17px 17px; }
+      .cart-content { padding: 12px 17px 22px; }
+      .drawer-bottom { padding: 14px 17px calc(17px + env(safe-area-inset-bottom)); }
+      .form-grid { gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">SMALL-BATCH BAKES · MADE FRESH WITH LOVE · BENGALURU</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="The Baking Story home">
+        <img src="resource/logo.png" alt="The Baking Story logo">
+        <span class="brand-name"><strong>The Baking Story</strong><span>Homemade with love</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#menu">The menu</a>
+        <a href="#story">Our story</a>
+        <a href="https://wa.me/919108847174" target="_blank" rel="noreferrer">Say hello</a>
+      </nav>
+      <button class="cart-trigger" id="open-cart" type="button" aria-label="Open your bag">
+        Your bag <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">A home bakery in Bengaluru</div>
+        <h1 id="hero-title">A little joy,<br>made <em>from scratch.</em></h1>
+        <p>Thoughtful bakes for slow mornings, sweet celebrations, and all the lovely little moments in between.</p>
+        <a class="primary-link" href="#menu">Find your favourite <span aria-hidden="true">↗</span></a>
+        <div class="hero-aside">Baked in small batches, just for you</div>
+      </div>
+      <div class="hero-photo">
+        <img src="resource/Banana%20Chocolate%20Chip%20Cake.jpeg" alt="Banana chocolate chip cake from The Baking Story">
+        <div class="photo-stamp"><span>Made fresh</span><strong>with love</strong><span>in every bite</span></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="wrap ticker-inner"><span>Made from scratch</span><span>Small batch, always</span><span>Little moments, big sweetness</span><span>Homemade with love</span></div></div>
+
+    <section class="wrap menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">A fresh-from-the-oven favourite</div><h2 id="menu-title">The little menu</h2></div>
+        <p>Pick a bake, make it yours, and we’ll take it from there on WhatsApp.</p>
+      </div>
+      <p class="sample-note">Custom-weight prices are estimates based on the listed size; the bakery will confirm the final quote on WhatsApp.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter menu by category"></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="story-band" id="story">
+      <div class="wrap story-grid">
+        <div class="story-image"><img src="resource/Signature%20brownie%20layer%20birthday%20cake.jpeg" alt="Signature brownie layer birthday cake"></div>
+        <div class="story-copy">
+          <div class="eyebrow">A note from our kitchen</div>
+          <h2>Every good day<br>deserves a good cake.</h2>
+          <p>The Baking Story is a little home bakery built around the comfort of something freshly baked. From a treat-yourself Tuesday to the cake that brings everyone to the table, every order is made with care.</p>
+          <div class="story-signoff">Baked with love, always.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row"><p>© <span id="year"></span> The Baking Story · Homemade with love</p><div class="footer-links"><a href="#menu">Menu</a><a href="https://wa.me/919108847174" target="_blank" rel="noreferrer"><i class="fa-brands fa-whatsapp footer-social-icon" aria-hidden="true"></i>WhatsApp · +91 91088 47174</a><a href="https://www.instagram.com/thebakingstory.co.in/" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram footer-social-icon" aria-hidden="true"></i>Instagram</a><a href="https://share.google/kT04nOGHxkSNab6jP" target="_blank" rel="noreferrer"><i class="fa-brands fa-google footer-social-icon" aria-hidden="true"></i>Google</a></div></div>
+  </footer>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your order" aria-hidden="true">
+    <div class="drawer-head"><h2>Your order</h2><button class="icon-button" id="close-cart" type="button" aria-label="Close order">×</button></div>
+    <div class="cart-content">
+      <div id="cart-lines"></div>
+      <form class="order-form" id="order-form">
+        <h3>Where should we send it?</h3>
+        <p class="form-intro">Share your details so we can confirm your order and delivery on WhatsApp.</p>
+        <div class="form-grid">
+          <div class="form-field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" required></div>
+          <div class="form-field"><label for="customer-phone">Phone number *</label><input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" pattern="(?:\+91(?:\s|-)?)?[6-9][0-9]{9}" required></div>
+          <div class="form-field full"><label for="customer-address">Full delivery address *</label><textarea id="customer-address" name="address" autocomplete="street-address" placeholder="House / flat, street, area, city, PIN code" required></textarea></div>
+          <div class="form-field"><label for="customer-landmark">Landmark</label><input id="customer-landmark" name="landmark" placeholder="Nearby landmark"></div>
+          <div class="form-field"><label for="delivery-date">Preferred delivery date</label><input id="delivery-date" name="date" type="date"></div>
+          <div class="form-field"><label for="delivery-time">Preferred time</label><select id="delivery-time" name="time"><option value="">Choose a time</option><option>Morning (9 am–12 pm)</option><option>Afternoon (12–4 pm)</option><option>Evening (4–8 pm)</option></select></div>
+          <div class="form-field full"><label for="order-notes">Anything else?</label><textarea id="order-notes" name="notes" placeholder="Message on the cake, allergies, or special requests"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="drawer-bottom">
+      <div class="subtotal-row"><span>Order subtotal</span><span id="cart-total">₹0</span></div>
+      <p class="delivery-note">Delivery charges are additional and will be confirmed on WhatsApp.</p>
+      <button class="checkout-button" id="checkout" type="submit" form="order-form" disabled>Continue to WhatsApp</button>
+      <p class="wa-hint">Your order summary will open in WhatsApp for us to confirm.</p>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: "banana-chocolate-chip", name: "Banana Chocolate Chip Cake", category: "Cakes", tag: "Maida or Aata", description: "Soft, moist and naturally sweet banana cake loaded with chocolate chips. A classic treat with a rich, buttery crumb and little pockets of chocolate in every bite.", image: "resource/Banana%20Chocolate%20Chip%20Cake.jpeg", prices: { "250 g": 450, "500 g": 650 }, flourPrices: { Aata: { "250 g": 500, "500 g": 700 } }, customWeight: true, customWeightBase: { Maida: { grams: 500, price: 650 }, Aata: { grams: 500, price: 700 } }, cake: true },
+      { id: "brownie-cookies", name: "Brownie Cookies", category: "Cookies", tag: "Fudgy", description: "Rich, fudgy and irresistibly chocolatey with crisp edges and a soft, gooey centre. A brownie and cookie in one delicious bite!", image: "resource/Brownie%20Cookies.jpeg", prices: { "Catalog serving": 99 }, choiceLabel: "Order option" },
+      { id: "double-choco-cookie", name: "Double Choco Chip Cookie", category: "Cookies", tag: "Double chocolate", description: "Rich, buttery and loaded with chocolate chips, with a deliciously crisp edge and soft, chocolatey centre. Double the chocolate, double the indulgence!", image: "resource/Double%20Choco%20Chip%20Cookie.jpeg", prices: { "Catalog serving": 120 }, choiceLabel: "Order option" },
+      { id: "chocolate-tea-cake", name: "Chocolate Tea Cake (Maida)", category: "Tea cakes", tag: "Tea-time", description: "Soft, moist and delightfully chocolatey, with a tender crumb that pairs perfectly with your evening cup of tea or coffee. A simple, comforting classic!", image: "resource/Chocolate%20Tea%20Cake.jpeg", prices: { "250 g": 500 }, customWeight: true, customWeightBase: { Maida: { grams: 250, price: 500 }, Aata: { grams: 250, price: 500 } }, cake: true },
+      { id: "christmas-plum-cake", name: "Christmas Special Plum Cake", category: "Seasonal", tag: "Alcohol-free", description: "Rich, moist, and 100% alcohol-free plum cake loaded with dry fruits and baked with real mandarin orange pulp for a fresh citrus finish.", image: "resource/Christmas%20Special%20Plum%20Cake.jpeg", prices: { "300 g": 550 }, customWeight: true, customWeightBase: { Maida: { grams: 300, price: 550 }, Aata: { grams: 300, price: 550 } }, cake: true },
+      { id: "milk-chocolate-puddle", name: "Milk Chocolate Puddle Cake", category: "Cakes", tag: "Chocolate", description: "A super soft, moist chocolate sponge topped with a warm, silky milk chocolate sauce that pools right over the cake when you cut into it. Made with rich cocoa, brown sugar, and real milk couverture chocolate.", image: "resource/Milk%20Chocolate%20Puddle%20Cake.jpeg", prices: { "500 g": 800 }, customWeight: true, customWeightBase: { Maida: { grams: 500, price: 800 }, Aata: { grams: 500, price: 800 } }, cake: true },
+      { id: "chocolate-cloud-cake", name: "Chocolate Cloud Cake", category: "Cakes", tag: "Couverture chocolate", description: "Rich chocolate sponge, layered with smooth dark couverture chocolate ganache and topped with fluffy cream and white chocolate. Soft, creamy and full of chocolate goodness.", image: "resource/Chocolate%20Cloud%20Cake.jpeg", prices: { "300 g": 370 }, customWeight: true, customWeightBase: { Maida: { grams: 300, price: 370 }, Aata: { grams: 300, price: 370 } }, cake: true },
+      { id: "eggless-brownie-bites", name: "Eggless Fudgy Brownie Bites", category: "Brownies", tag: "12 pieces", description: "Eggless fudgy brownie bites made with real couverture chocolate and topped with Nutella, almond, hazelnuts, cashew nuts, dark and white couverture chocolates.", image: "resource/Eggless%20fudgy%20brownie%20bites.jpeg", prices: { "12 pieces": 899 }, choiceLabel: "Pack size" },
+      { id: "double-chocolate-muffins", name: "Double Chocolate Muffins with Hazelnuts", category: "Muffins", tag: "2 pieces", description: "Pack of two soft, double chocolate muffins filled with milk chocolates inside and topped with dark chocolate chunks and crunchy hazelnuts. Great for tea time or gifting.", image: "resource/Double%20chocolate%20muffins%20with%20hazelnuts.jpeg", prices: { "2 pieces": 370 }, choiceLabel: "Pack size" },
+      { id: "walnut-choco-chip-banana", name: "Walnut Choco Chip Banana Cake", category: "Cakes", tag: "Banana & walnut", description: "Moist, naturally sweet banana cake packed with crunchy walnuts and generous chocolate chips. A delicious mix of nutty goodness and rich chocolate in every bite!", image: "resource/Walnut%20Choco%20Chip%20Banana%20Cake.jpeg", prices: { "250 g": 500 }, customWeight: true, customWeightBase: { Maida: { grams: 250, price: 500 }, Aata: { grams: 250, price: 500 } }, cake: true },
+      { id: "signature-brownie-layer-cake", name: "Signature Brownie Layer Birthday Cake", category: "Celebration", tag: "Signature", description: "A decadent two-layer birthday brownie cake crafted with couverture dark chocolate brownie slabs and a middle layer of silky caramel and roasted hazelnuts. Finished with piped Nutella and fresh strawberries, Biscoff spread with a whole Biscoff biscuit, and toasted vermicelli with pistachio spread.", image: "resource/Signature%20brownie%20layer%20birthday%20cake.jpeg", prices: { "Whole cake": 2860 }, cake: true }
+    ];
+
+    const categories = ["All bakes", ...new Set(products.map(product => product.category))];
+    const cart = new Map();
+    const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const grid = document.getElementById("product-grid");
+    const drawer = document.getElementById("cart-drawer");
+    const form = document.getElementById("order-form");
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = categories.map((category, index) =>
+        `<button class="filter-button" type="button" data-category="${category}" aria-pressed="${index === 0}">${category}</button>`
+      ).join("");
+    }
+
+    function renderProducts(category = "All bakes") {
+      const visibleProducts = category === "All bakes" ? products : products.filter(product => product.category === category);
+      grid.innerHTML = visibleProducts.map((product, index) => `
+        <article class="product-card" data-product="${product.id}" style="animation-delay:${index * 45}ms">
+          <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"><span class="product-tag">${product.tag}</span></div>
+          <div class="product-body">
+            <div class="product-title-row"><h3>${product.name}</h3><span class="product-price" data-price>${money.format(productPrice(product, Object.keys(product.prices)[0], product.cake ? "Maida" : ""))}</span></div>
+            <p class="product-description">${product.description}</p>
+            <label class="field-label" for="weight-${product.id}">${product.choiceLabel || "Choose weight"}</label>
+            <select class="product-select" id="weight-${product.id}" data-size>
+              ${Object.keys(product.prices).map(size => `<option value="${size}">${size} · ${money.format(product.prices[size])}</option>`).join("")}
+              ${product.customWeight ? '<option value="custom">Custom weight</option>' : ""}
+            </select>
+            ${product.customWeight ? '<input class="custom-weight" data-custom-weight type="number" min="100" max="5000" step="50" placeholder="Enter grams (e.g. 750)" aria-label="Custom weight in grams" hidden><span class="custom-weight-note" data-custom-note hidden>Estimated from listed size</span>' : ""}
+            ${product.cake ? `<div class="flour-options" role="radiogroup" aria-label="Choose flour for ${product.name}"><label class="flour-option"><input type="radio" name="flour-${product.id}" value="Maida" checked><span>Maida</span></label><label class="flour-option"><input type="radio" name="flour-${product.id}" value="Aata"><span>Aata</span></label></div>` : ""}
+            <div class="product-actions">
+              <div class="stepper" aria-label="Quantity"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><output data-quantity>1</output><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+              <button class="add-button" type="button" data-add="${product.id}">Add to bag</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function getProduct(id) { return products.find(product => product.id === id); }
+
+    function productPrice(product, size, flour) {
+      return product.flourPrices?.[flour]?.[size] ?? product.prices[size];
+    }
+
+    function selectionFor(card) {
+      const product = getProduct(card.dataset.product);
+      const select = card.querySelector("[data-size]");
+      const customInput = card.querySelector("[data-custom-weight]");
+      const flour = product.cake ? card.querySelector("input[type=radio]:checked").value : "";
+      const size = select.value;
+      if (size === "custom") {
+        const grams = Number(customInput.value);
+        if (!Number.isFinite(grams) || grams < 100 || grams > 5000) return null;
+        const base = product.customWeightBase[flour] || product.customWeightBase.Maida;
+        const price = Math.round(base.price * grams / base.grams);
+        return { product, size: `${grams} g (custom estimate)`, price, flour };
+      }
+      return { product, size, price: productPrice(product, size, flour), flour };
+    }
+
+    function updateCardPrice(card) {
+      const product = getProduct(card.dataset.product);
+      const flour = product.cake ? card.querySelector("input[type=radio]:checked").value : "";
+      card.querySelectorAll("[data-size] option").forEach(option => {
+        if (option.value !== "custom") option.textContent = `${option.value} · ${money.format(productPrice(product, option.value, flour))}`;
+      });
+      const selection = selectionFor(card);
+      if (selection) card.querySelector("[data-price]").textContent = money.format(selection.price);
+      else if (card.querySelector("[data-size]").value === "custom") card.querySelector("[data-price]").textContent = "Enter weight";
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(() => toast.classList.remove("visible"), 2200);
+    }
+
+    function addToCart(card) {
+      const selection = selectionFor(card);
+      if (!selection) {
+        card.querySelector("[data-custom-weight]").focus();
+        showToast("Enter a custom weight between 100 g and 5 kg.");
+        return;
+      }
+      const key = [selection.product.id, selection.size, selection.flour].join("|");
+      const quantity = Number(card.querySelector("[data-quantity]").value);
+      const existing = cart.get(key);
+      cart.set(key, { key, id: selection.product.id, name: selection.product.name, size: selection.size, flour: selection.flour, price: selection.price, quantity: quantity + (existing?.quantity || 0) });
+      renderCart();
+      showToast(`${selection.product.name} added to your bag.`);
+    }
+
+    function cartSubtotal() {
+      return [...cart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0);
+    }
+
+    function renderCart() {
+      const lines = document.getElementById("cart-lines");
+      const items = [...cart.values()];
+      document.getElementById("cart-count").textContent = items.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById("cart-total").textContent = money.format(cartSubtotal());
+      document.getElementById("checkout").disabled = items.length === 0;
+      if (!items.length) {
+        lines.innerHTML = '<div class="empty-cart">Your bag is waiting for something lovely.</div>';
+        return;
+      }
+      lines.innerHTML = items.map(item => `
+        <div class="cart-line" data-cart-key="${item.key}">
+          <div><h3>${item.name}</h3><p>${item.size}${item.flour ? ` · ${item.flour} flour` : ""}<br>${money.format(item.price)} each</p>
+            <div class="cart-line-controls"><button type="button" data-cart-delta="-1" aria-label="Decrease ${item.name}">−</button><span>${item.quantity}</span><button type="button" data-cart-delta="1" aria-label="Increase ${item.name}">+</button><button class="remove-button" type="button" data-remove>Remove</button></div>
+          </div><span class="cart-line-price">${money.format(item.price * item.quantity)}</span>
+        </div>`).join("");
+    }
+
+    function setDrawerOpen(open) {
+      document.body.classList.toggle("cart-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.getElementById("scrim").setAttribute("aria-hidden", String(!open));
+      if (open) document.getElementById("customer-name").focus({ preventScroll: true });
+    }
+
+    function buildInvoice(data) {
+      const items = [...cart.values()];
+      const lines = items.map(item => `• ${item.name} — ${item.size}${item.flour ? `, ${item.flour} flour` : ""} × ${item.quantity}: ${money.format(item.price * item.quantity)}`);
+      return [
+        "Hello The Baking Story! I'd like to place this order:",
+        "",
+        ...lines,
+        "",
+        `Order subtotal: ${money.format(cartSubtotal())}`,
+        "Delivery charges: additional (please confirm)",
+        "",
+        "CUSTOMER DETAILS",
+        `Name: ${data.get("name").trim()}`,
+        `Phone: ${data.get("phone").trim()}`,
+        `Full delivery address: ${data.get("address").trim()}`,
+        `Landmark: ${data.get("landmark").trim() || "Not provided"}`,
+        `Preferred date: ${data.get("date") || "Not specified"}`,
+        `Preferred time: ${data.get("time") || "Not specified"}`,
+        `Notes: ${data.get("notes").trim() || "None"}`,
+        "",
+        "Please confirm availability and the final amount including delivery. Thank you!"
+      ].join("\n");
+    }
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      document.querySelectorAll(".filter-button").forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+      renderProducts(button.dataset.category);
+    });
+
+    grid.addEventListener("click", event => {
+      const card = event.target.closest(".product-card");
+      if (!card) return;
+      if (event.target.matches("[data-qty]")) {
+        const output = card.querySelector("[data-quantity]");
+        output.value = Math.max(1, Number(output.value) + Number(event.target.dataset.qty));
+      }
+      if (event.target.matches("[data-add]")) addToCart(card);
+    });
+
+    grid.addEventListener("change", event => {
+      const card = event.target.closest(".product-card");
+      if (!card) return;
+      if (event.target.matches("[data-size]")) {
+        const customInput = card.querySelector("[data-custom-weight]");
+        if (customInput) {
+          customInput.hidden = event.target.value !== "custom";
+          card.querySelector("[data-custom-note]").hidden = event.target.value !== "custom";
+          if (event.target.value === "custom") customInput.focus();
+        }
+      }
+      if (event.target.matches("[data-size], [data-custom-weight], input[type=radio]")) updateCardPrice(card);
+    });
+
+    grid.addEventListener("input", event => {
+      const card = event.target.closest(".product-card");
+      if (card && event.target.matches("[data-custom-weight]")) updateCardPrice(card);
+    });
+
+    document.getElementById("cart-lines").addEventListener("click", event => {
+      const line = event.target.closest("[data-cart-key]");
+      if (!line) return;
+      const item = cart.get(line.dataset.cartKey);
+      if (!item) return;
+      if (event.target.matches("[data-remove]")) cart.delete(item.key);
+      else if (event.target.matches("[data-cart-delta]")) {
+        item.quantity += Number(event.target.dataset.cartDelta);
+        if (item.quantity <= 0) cart.delete(item.key);
+      } else return;
+      renderCart();
+    });
+
+    document.getElementById("open-cart").addEventListener("click", () => setDrawerOpen(true));
+    document.getElementById("close-cart").addEventListener("click", () => setDrawerOpen(false));
+    document.getElementById("scrim").addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setDrawerOpen(false); });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!cart.size) {
+        showToast("Add something lovely to your bag first.");
+        return;
+      }
+      if (!form.reportValidity()) return;
+      const invoice = buildInvoice(new FormData(form));
+      window.location.href = `https://wa.me/919108847174?text=${encodeURIComponent(invoice)}`;
+    });
+  </script>
+</body>
+</html>
